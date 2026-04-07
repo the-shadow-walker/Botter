@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Street Voter - Bulletproof",
+  "version": "4.0",
+  "permissions": ["tabs", "cookies", "storage"],
+  "host_permissions": [
+    "https://paintastreet.com/*",
+    "https://please.paintastreet.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://paintastreet.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
